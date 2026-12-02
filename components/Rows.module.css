@@ -1,0 +1,42 @@
+.rows {
+  border-bottom: 1px solid var(--hairline);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  column-gap: var(--column-gap);
+  align-items: start;
+  padding-block: 36px 44px;
+  border-top: 1px solid var(--hairline);
+}
+
+.number {
+  grid-column: span 1;
+}
+
+.title {
+  grid-column: span 4;
+}
+
+.text {
+  grid-column: span 5;
+}
+
+.dark,
+.dark .row {
+  border-color: var(--hairline-dark);
+}
+
+.dark .number {
+  color: var(--surface);
+}
+
+@media (max-width: 899px) {
+  .row {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-block: 24px;
+  }
+}

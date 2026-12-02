@@ -1,0 +1,25 @@
+.clock {
+  --size: 44px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.dial {
+  width: var(--size);
+  height: var(--size);
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 1;
+}
+
+.dial * {
+  vector-effect: non-scaling-stroke;
+}
+
+@media (max-width: 899px) {
+  .clock {
+    --size: 28px;
+    gap: 10px;
+  }
+}

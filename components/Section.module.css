@@ -1,0 +1,109 @@
+.section {
+  position: relative;
+  scroll-margin-top: 0;
+}
+
+.light {
+  border-top: 1px solid var(--hairline);
+}
+
+.dark {
+  color: var(--surface);
+}
+
+.blue {
+  color: var(--surface);
+}
+
+.home {
+  padding-block: 140px;
+}
+
+.page {
+  padding-block: 112px;
+}
+
+.projects {
+  padding-block: 120px;
+}
+
+.proof {
+  padding-block: 88px;
+}
+
+/* 12 columns: 2 for the margin, 10 for the content. */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--column-gap);
+}
+
+.margin {
+  grid-column: 1 / span 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.margin :last-child {
+  color: var(--text-secondary);
+}
+
+.dark .margin > * {
+  color: var(--surface);
+}
+
+.dark .margin :last-child {
+  color: var(--text-secondary-dark);
+}
+
+.blue .margin > * {
+  color: var(--surface);
+}
+
+.content {
+  grid-column: 3 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap);
+  min-width: 0;
+}
+
+@media (max-width: 899px) {
+  .home,
+  .page {
+    padding-block: 72px;
+  }
+
+  .page {
+    padding-block: 56px;
+  }
+
+  .projects {
+    padding-block: 64px;
+  }
+
+  .proof {
+    padding-block: 56px;
+  }
+
+  .grid {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .margin {
+    flex-direction: row;
+    gap: 16px;
+  }
+
+  .content {
+    gap: 32px;
+  }
+
+  .proof .content {
+    gap: 20px;
+  }
+}

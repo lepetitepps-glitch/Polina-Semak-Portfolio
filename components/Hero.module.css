@@ -1,0 +1,274 @@
+.inner {
+  container-type: inline-size;
+}
+
+/*
+ * --u is one pixel of the 1920px frame. It shrinks with the width and with the
+ * height of the window, so the first screen keeps its composition on a laptop.
+ */
+.stage {
+  --u: min(
+    1px,
+    100cqw / 1440,
+    max(0.6px, (100svh - var(--header-height)) / 992)
+  );
+  position: relative;
+  height: calc(992 * var(--u));
+  padding-top: calc(104 * var(--u));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.captions {
+  display: flex;
+  gap: 24px;
+}
+
+.clock {
+  position: absolute;
+  top: calc(96 * var(--u));
+  right: 0;
+}
+
+.title {
+  position: relative;
+  z-index: 1;
+  margin-top: calc(60 * var(--u));
+  font-size: calc(96 * var(--u));
+  font-weight: 600;
+  line-height: 0.95;
+  letter-spacing: var(--ls-display);
+  white-space: nowrap;
+  filter: url(#sand);
+}
+
+.lead {
+  /* Never wide enough to run under the composition, which starts at 610u. */
+  max-width: min(max(520 * var(--u), 420px), 590 * var(--u));
+  margin-top: calc(44 * var(--u));
+  font-size: max(17px, calc(20 * var(--u)));
+}
+
+.cta {
+  margin-top: calc(40 * var(--u));
+}
+
+.visual {
+  position: absolute;
+  top: calc(440 * var(--u));
+  right: 0;
+  width: calc(830 * var(--u));
+}
+
+.note {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 4px);
+  font-size: max(15px, calc(22 * var(--u)));
+  white-space: nowrap;
+}
+
+.morph {
+  position: relative;
+  height: calc(510 * var(--u));
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.layerSite,
+.layerSite img,
+.layerSketch img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.layerSite img {
+  position: static;
+}
+
+.layerWire {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 33.37%;
+  width: 33.26%;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+/* The wireframe is drawn at the full width of the composition, then cropped to the strip. */
+.layerWire > div {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -100.36%;
+  width: 300.72%;
+}
+
+.layerWire img {
+  position: absolute;
+  left: 2.05%;
+  top: 2.55%;
+  width: 95.36%;
+  max-width: none;
+  height: 86.95%;
+}
+
+.layerSketch {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 33.37%;
+}
+
+.divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 33.37%;
+  width: 1px;
+  background: var(--blue);
+}
+
+.divider + .divider {
+  left: 66.63%;
+}
+
+.labels {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 0;
+  right: 0;
+  display: grid;
+  grid-template-columns: 277fr 276fr 277fr;
+  white-space: nowrap;
+}
+
+.short {
+  display: none;
+}
+
+.dimension {
+  position: absolute;
+  top: 0;
+  left: calc(100% + 14 * var(--u));
+  width: 13px;
+  max-width: none;
+  height: 100%;
+}
+
+.dimensionLabel {
+  position: absolute;
+  top: calc(50% - 9px);
+  left: calc(100% + 14 * var(--u) + 20px);
+}
+
+.stamp {
+  position: absolute;
+  left: 0;
+  top: calc(934 * var(--u));
+}
+
+/* Narrow desktops: the long caption and the outer measurement have no room. */
+@media (min-width: 900px) and (max-width: 1279px) {
+  .long {
+    display: none;
+  }
+
+  .short {
+    display: inline;
+  }
+
+  .dimensionLabel {
+    display: none;
+  }
+}
+
+@media (max-width: 899px) {
+  .hero {
+    padding-block: 20px;
+  }
+
+  .stage {
+    height: auto;
+    padding-top: 0;
+    align-items: stretch;
+  }
+
+  .topRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .year,
+  .note,
+  .dimension,
+  .dimensionLabel,
+  .desktopBreak {
+    display: none;
+  }
+
+  .clock {
+    position: static;
+  }
+
+  .title {
+    margin-top: 24px;
+    font-size: clamp(36px, 11vw, 64px);
+    line-height: 0.98;
+    white-space: normal;
+  }
+
+  .lead {
+    max-width: 560px;
+    margin-top: 20px;
+    font-size: 16px;
+  }
+
+  .cta {
+    margin-top: 24px;
+  }
+
+  .visual {
+    position: static;
+    width: 100%;
+    margin-top: 28px;
+  }
+
+  .morph {
+    height: auto;
+    aspect-ratio: 362 / 222;
+  }
+
+  .labels {
+    position: static;
+    grid-template-columns: 1fr 1fr 1fr;
+    margin-top: 10px;
+    column-gap: 8px;
+  }
+
+  .long {
+    display: none;
+  }
+
+  .short {
+    display: inline;
+  }
+
+  .stamp {
+    position: static;
+    margin-top: 24px;
+  }
+}
+
+@media (max-width: 389px) {
+  .labels {
+    font-size: 12px;
+  }
+}

@@ -1,0 +1,95 @@
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--column-gap);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 32px 28px;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+}
+
+.name {
+  min-height: 58px;
+  margin-top: 36px;
+}
+
+.price {
+  margin-top: 10px;
+}
+
+.card dl {
+  margin-top: 32px;
+}
+
+.card dl > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-block: 14px;
+  border-top: 1px solid var(--hairline);
+}
+
+.redesignHead {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.lead {
+  font-size: 20px;
+}
+
+.next {
+  --button-align: center;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.next > div {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+@media (max-width: 899px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding: 20px;
+  }
+
+  .name {
+    min-height: 0;
+    margin-top: 20px;
+  }
+
+  .price {
+    margin-top: 4px;
+  }
+
+  .card dl {
+    margin-top: 20px;
+  }
+
+  .lead {
+    font-size: 18px;
+  }
+
+  .next {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .next > div {
+    gap: 20px;
+  }
+}

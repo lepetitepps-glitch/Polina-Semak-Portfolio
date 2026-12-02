@@ -1,0 +1,39 @@
+.head {
+  padding-block: 120px 72px;
+}
+
+.captions {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 36px;
+}
+
+.intro {
+  max-width: var(--intro-width, 560px);
+  margin-top: 28px;
+  font-size: 20px;
+}
+
+.stamp {
+  margin-top: 56px;
+}
+
+@media (max-width: 899px) {
+  .head {
+    padding-block: 28px 40px;
+  }
+
+  .captions {
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+
+  .intro {
+    margin-top: 18px;
+    font-size: 18px;
+  }
+
+  .stamp {
+    margin-top: 18px;
+  }
+}

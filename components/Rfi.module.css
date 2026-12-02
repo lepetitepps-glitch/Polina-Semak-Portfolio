@@ -1,0 +1,215 @@
+.layout {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  grid-template-rows: auto 1fr;
+  grid-template-areas:
+    "intro intro intro intro intro form form form form form"
+    "ways ways ways ways ways form form form form form";
+  column-gap: var(--column-gap);
+  row-gap: 32px;
+}
+
+.intro {
+  grid-area: intro;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.lead {
+  max-width: 440px;
+  font-size: 20px;
+}
+
+.ways {
+  grid-area: ways;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  max-width: 440px;
+}
+
+.ways::before {
+  content: "";
+  align-self: stretch;
+  height: 1px;
+  background: var(--surface);
+  opacity: 0.5;
+}
+
+.ways p {
+  overflow-wrap: anywhere;
+}
+
+.inlineLink:hover,
+.email:hover {
+  text-decoration: underline;
+}
+
+.email {
+  display: block;
+  margin-top: 4px;
+  font-size: 20px;
+  overflow-wrap: anywhere;
+}
+
+.formColumn {
+  grid-area: form;
+  min-width: 0;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.stamp {
+  display: flex;
+  align-self: flex-start;
+  border: 1px solid var(--surface);
+}
+
+.stamp li {
+  padding: 9px 14px;
+  white-space: nowrap;
+}
+
+.stamp li + li {
+  border-left: 1px solid var(--surface);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 18px 20px;
+  border: 1px solid var(--surface);
+  border-radius: 0;
+  background: transparent;
+  color: var(--surface);
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.field textarea {
+  height: 130px;
+  resize: vertical;
+}
+
+.field ::placeholder {
+  color: var(--surface);
+  opacity: 0.85;
+}
+
+.field input:focus-visible,
+.field textarea:focus-visible,
+.form button:focus-visible {
+  outline: 2px solid var(--surface);
+  outline-offset: 3px;
+}
+
+.field input:-webkit-autofill {
+  -webkit-text-fill-color: var(--surface);
+  transition: background-color 100000s;
+}
+
+.error {
+  margin-top: -12px;
+  font-size: 16px;
+}
+
+.error:empty {
+  display: none;
+}
+
+.error a {
+  text-decoration: underline;
+}
+
+.availability {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+
+.sent {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 32px 28px;
+  border: 1px solid var(--surface);
+}
+
+.signature,
+.sent .sentLink {
+  color: var(--surface);
+}
+
+@media (min-width: 900px) and (max-width: 1299px) {
+  .stamp {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 899px) {
+  .layout {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .intro {
+    order: 1;
+  }
+
+  .formColumn {
+    order: 2;
+  }
+
+  .ways {
+    order: 3;
+    align-items: stretch;
+    max-width: none;
+    gap: 10px;
+  }
+
+  .lead {
+    max-width: none;
+    font-size: 18px;
+  }
+
+  .desktopBreak {
+    display: none;
+  }
+
+  .form {
+    gap: 20px;
+  }
+
+  .stamp {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-self: stretch;
+  }
+
+  .stamp li:nth-child(3) {
+    border-left: 0;
+  }
+
+  .stamp li:nth-child(n + 3) {
+    border-top: 1px solid var(--surface);
+  }
+
+  .availability {
+    flex-direction: column;
+    margin-top: 12px;
+  }
+}

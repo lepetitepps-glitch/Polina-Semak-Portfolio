@@ -1,0 +1,86 @@
+.process {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.phase {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.design {
+  grid-column: 1 / span 4;
+  margin-right: 24px;
+}
+
+.website {
+  grid-column: 5;
+}
+
+.steps {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  margin-top: 32px;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 0 12px 8px 20px;
+  border-left: 1px solid var(--blue);
+}
+
+.title {
+  margin-top: 56px;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1199px) {
+  .title {
+    font-size: 20px;
+  }
+}
+
+/* On a phone the steps become a column, split by the same two phases. */
+@media (max-width: 899px) {
+  .process,
+  .steps {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .steps {
+    display: contents;
+  }
+
+  .design {
+    order: 0;
+    margin-right: 0;
+  }
+
+  .step {
+    order: 1;
+    gap: 6px;
+    padding: 0 0 24px 16px;
+  }
+
+  .step:nth-child(1) {
+    margin-top: 16px;
+  }
+
+  .website {
+    order: 2;
+    margin-top: 0;
+  }
+
+  .step:nth-child(5) {
+    order: 3;
+    margin-top: 16px;
+  }
+
+  .title {
+    margin-top: 0;
+  }
+}
