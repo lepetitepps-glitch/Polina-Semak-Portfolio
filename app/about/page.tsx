@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { ArtImage } from "@/components/ArtImage";
 import { Button } from "@/components/Button";
 import { PageHead } from "@/components/PageHead";
 import { Photo } from "@/components/Photo";
@@ -8,8 +7,7 @@ import { VancouverClock } from "@/components/VancouverClock";
 import { aboutText } from "@/lib/site";
 import styles from "./about.module.css";
 
-import portrait from "@/assets/images/portrait-about.png";
-import portraitMobile from "@/assets/images/portrait-home-mobile.png";
+import gallery from "@/assets/photos/gallery.jpg";
 import littleIsland from "@/assets/photos/little-island.jpg";
 import vancouver from "@/assets/photos/vancouver.jpg";
 
@@ -32,15 +30,13 @@ export default function About() {
 
       <Section num="02" label="About" sheet="A-04 · 02/02">
         <div className={styles.about}>
-          <div className={styles.portrait}>
-            <ArtImage
-              desktop={portrait}
-              mobile={portraitMobile}
-              alt="Black and white portrait of Polina Semak in a gallery"
-              sizes="(min-width: 900px) 464px, 100vw"
-              priority
-            />
-          </div>
+          <Photo
+            src={gallery}
+            alt="Polina Semak in a New York gallery, between two abstract paintings"
+            sizes="(min-width: 900px) 464px, 100vw"
+            className={styles.portrait}
+            priority
+          />
           <div className={styles.text}>
             <h2 className="h2">About me</h2>
             <p className={styles.body}>{aboutText}</p>

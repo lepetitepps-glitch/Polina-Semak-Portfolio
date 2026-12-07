@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { Arrow } from "@/components/Arrow";
-import { ArtImage } from "@/components/ArtImage";
 import { FieldNotes } from "@/components/FieldNotes";
 import { Hero } from "@/components/Hero";
 import { Morph } from "@/components/Morph";
+import { Photo } from "@/components/Photo";
 import { ProcessSteps } from "@/components/ProcessSteps";
 import { ProjectShot } from "@/components/ProjectShot";
 import { RfiSection } from "@/components/RfiSection";
@@ -19,8 +19,7 @@ import corelogix from "@/assets/images/corelogix-home.png";
 import corelogixColour from "@/assets/images/corelogix-home-colour.png";
 import dimensionTop from "@/assets/images/dimension-1920.svg";
 import dimensionSide from "@/assets/images/dimension-first-screen.svg";
-import portrait from "@/assets/images/portrait-home.png";
-import portraitMobile from "@/assets/images/portrait-home-mobile.png";
+import gallery from "@/assets/photos/gallery.jpg";
 import circle from "@/assets/images/proof-circle.svg";
 import circleMobile from "@/assets/images/proof-circle-mobile.svg";
 
@@ -201,14 +200,12 @@ export default function Home() {
 
       <Section num="08" label="About" sheet="A-01 · 08/09">
         <div className={styles.about}>
-          <div className={styles.portrait}>
-            <ArtImage
-              desktop={portrait}
-              mobile={portraitMobile}
-              alt="Black and white portrait of Polina Semak in a gallery"
-              sizes="(min-width: 900px) 464px, 100vw"
-            />
-          </div>
+          <Photo
+            src={gallery}
+            alt="Polina Semak in a New York gallery, between two abstract paintings"
+            sizes="(min-width: 900px) 464px, 100vw"
+            className={styles.portrait}
+          />
           <div className={styles.aboutText}>
             <h2 className="h2">A bit about me</h2>
             <p className="bodyL">{aboutText}</p>

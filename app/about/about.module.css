@@ -5,19 +5,13 @@
   align-items: start;
 }
 
-.portrait {
+figure.portrait {
+  --ratio: 3 / 4;
   grid-column: 1 / span 4;
-  position: relative;
-  aspect-ratio: 464 / 620;
-  border: 1px solid var(--hairline);
 }
 
-.portrait img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.portrait > div {
+  border: 1px solid var(--hairline);
 }
 
 .text {
@@ -67,9 +61,8 @@
     gap: 32px;
   }
 
-  .portrait {
+  figure.portrait {
     align-self: stretch;
-    aspect-ratio: 362 / 420;
   }
 
   .text {
