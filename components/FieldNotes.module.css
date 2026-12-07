@@ -1,0 +1,75 @@
+.section {
+  padding-block: 140px;
+  border-top: 1px solid var(--hairline);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--column-gap);
+}
+
+.margin {
+  grid-column: 1 / span 2;
+}
+
+.content {
+  grid-column: 3 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 56px;
+  min-width: 0;
+}
+
+.strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--column-gap);
+  align-items: start;
+}
+
+/* This one was shot against the evening light. */
+.strip li:nth-child(2) figure {
+  --brightness: 1.25;
+}
+
+/* The middle photo drops a little, so the row does not read as a catalogue. */
+.strip li:nth-child(2) {
+  padding-top: 64px;
+}
+
+@media (max-width: 899px) {
+  .section {
+    padding-block: 72px;
+  }
+
+  .grid {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .content {
+    gap: 32px;
+  }
+
+  /* Swipe through on a phone. */
+  .strip {
+    display: flex;
+    gap: 12px;
+    margin-inline: -20px;
+    padding-inline: 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 20px;
+  }
+
+  .strip li {
+    flex: 0 0 82%;
+    scroll-snap-align: start;
+  }
+
+  .strip li:nth-child(2) {
+    padding-top: 0;
+  }
+}

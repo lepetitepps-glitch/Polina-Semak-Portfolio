@@ -12,6 +12,8 @@ export function Header() {
   const [open, setOpen] = useState(false);
   // The main button always leads to the request form.
   const formHref = pathname === "/" || pathname === "/contact" ? "#rfi" : "/contact#rfi";
+  // The home page opens on a solid blue first screen, header included.
+  const onBlue = pathname === "/";
   const isActive = (href: string) => href !== "/" && pathname.startsWith(href);
 
   useEffect(() => setOpen(false), [pathname]);
@@ -24,7 +26,7 @@ export function Header() {
   }, [open]);
 
   return (
-    <header className={`frame ${styles.header}`}>
+    <header className={`frame ${styles.header} ${onBlue ? `gridBlue ${styles.onBlue}` : ""}`}>
       <Link href="/" className={styles.logo}>
         {site.name}
       </Link>
@@ -43,7 +45,12 @@ export function Header() {
         ))}
       </nav>
 
-      <Button href={formHref} size="compact" className={styles.cta}>
+      <Button
+        href={formHref}
+        size="compact"
+        variant={onBlue ? "inverted" : "primary"}
+        className={styles.cta}
+      >
         Let&apos;s talk about your website
       </Button>
 

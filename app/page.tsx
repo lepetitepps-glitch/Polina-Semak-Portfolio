@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { Arrow } from "@/components/Arrow";
 import { ArtImage } from "@/components/ArtImage";
+import { FieldNotes } from "@/components/FieldNotes";
 import { Hero } from "@/components/Hero";
+import { Morph } from "@/components/Morph";
 import { ProcessSteps } from "@/components/ProcessSteps";
 import { ProjectShot } from "@/components/ProjectShot";
 import { RfiSection } from "@/components/RfiSection";
@@ -170,6 +172,7 @@ export default function Home() {
       <Section num="06" label="Process" sheet="A-01 · 06/09" gap={72}>
         <h2 className="h2">How I work</h2>
         <ProcessSteps />
+        <Morph />
       </Section>
 
       <Section num="07" label="Services" sheet="A-01 · 07/09" gap={64}>
@@ -193,6 +196,8 @@ export default function Home() {
           </Link>
         </div>
       </Section>
+
+      <FieldNotes />
 
       <Section num="08" label="About" sheet="A-01 · 08/09">
         <div className={styles.about}>

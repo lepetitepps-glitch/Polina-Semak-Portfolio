@@ -1,26 +1,19 @@
-import { ArtImage } from "./ArtImage";
+import photo from "@/assets/photos/hero-highline.jpg";
 import { Button } from "./Button";
+import { Photo } from "./Photo";
 import { TitleBlock } from "./TitleBlock";
 import { VancouverClock } from "./VancouverClock";
 import styles from "./Hero.module.css";
 
-import dimension from "@/assets/images/dimension-510.svg";
-import site from "@/assets/images/hero-site.png";
-import siteMobile from "@/assets/images/hero-site-mobile.png";
-import sketch from "@/assets/images/hero-sketch.png";
-import sketchMobile from "@/assets/images/hero-sketch-mobile.png";
-import wireframe from "@/assets/images/hero-wireframe.svg";
-import wireframeMobile from "@/assets/images/hero-wireframe-mobile.svg";
-
 export function Hero() {
   return (
-    <section className={`frame gridLight ${styles.hero}`}>
+    <section className={`frame gridBlue ${styles.hero}`}>
       <div className={styles.inner}>
         <div className={styles.stage}>
           <div className={styles.topRow}>
             <p className={styles.captions}>
               <span className="num">01</span>
-              <span className={`mono muted ${styles.year}`}>(Portfolio 2026)</span>
+              <span className={`mono ${styles.year}`}>(Portfolio 2026)</span>
             </p>
             <VancouverClock className={styles.clock} />
           </div>
@@ -34,54 +27,23 @@ export function Hero() {
             I design websites for architecture studios, so every project is presented with care and
             the right clients get in touch.
           </p>
-          <Button href="#rfi" mobileBlock className={styles.cta}>
+          <Button href="#rfi" variant="inverted" mobileBlock className={styles.cta}>
             Let&apos;s talk about your website
           </Button>
 
-          <figure className={styles.visual}>
-            <p className={`hand ${styles.note}`} aria-hidden="true">
-              sketch → wireframe → site
-            </p>
-            <div className={styles.morph}>
-              <div className={styles.layerSite}>
-                <ArtImage
-                  desktop={site}
-                  mobile={siteMobile}
-                  alt="ClearPath Architecture concept: sketch, wireframe and finished first screen side by side"
-                  sizes="(min-width: 900px) 830px, 100vw"
-                  priority
-                />
-              </div>
-              <div className={styles.layerWire} aria-hidden="true">
-                <div>
-                  <picture>
-                    <source media="(max-width: 899px)" srcSet={wireframeMobile.src} />
-                    <img src={wireframe.src} alt="" />
-                  </picture>
-                </div>
-              </div>
-              <div className={styles.layerSketch} aria-hidden="true">
-                <ArtImage desktop={sketch} mobile={sketchMobile} alt="" sizes="277px" priority />
-              </div>
-              <span className={styles.divider} aria-hidden="true" />
-              <span className={styles.divider} aria-hidden="true" />
-            </div>
-            <figcaption className={`mono ${styles.labels}`}>
-              <span>A · Sketch</span>
-              <span>B · Wireframe</span>
-              <span>
-                C · <span className={styles.long}>Finished site (ClearPath, concept)</span>
-                <span className={styles.short}>Site</span>
-              </span>
-            </figcaption>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={dimension.src} alt="" className={styles.dimension} />
-            <span className={`num ${styles.dimensionLabel}`} aria-hidden="true">
-              510
-            </span>
-          </figure>
+          <p className={`hand ${styles.note}`} aria-hidden="true">
+            hi, it&apos;s me <span>→</span>
+          </p>
+          <Photo
+            src={photo}
+            alt="Polina Semak in a straw hat and clear glasses, with a curved New York building behind her"
+            sizes="(min-width: 900px) 570px, 100vw"
+            caption="New York · behind me: Zaha Hadid, 520 W 28th"
+            className={styles.photo}
+            priority
+          />
 
-          <TitleBlock sheet="A-01 · 01/09" className={styles.stamp} />
+          <TitleBlock sheet="A-01 · 01/09" inverse className={styles.stamp} />
         </div>
       </div>
     </section>

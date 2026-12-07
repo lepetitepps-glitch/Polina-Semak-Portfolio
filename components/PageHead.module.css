@@ -2,6 +2,18 @@
   padding-block: 120px 72px;
 }
 
+.row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--column-gap);
+}
+
+.photo {
+  flex: none;
+  width: min(340px, 34%);
+}
+
 .captions {
   display: flex;
   gap: 24px;
@@ -21,6 +33,20 @@
 @media (max-width: 899px) {
   .head {
     padding-block: 28px 40px;
+  }
+
+  .row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+  }
+
+  .photo {
+    width: 100%;
+  }
+
+  .photo figure {
+    --ratio: 4 / 5;
   }
 
   .captions {

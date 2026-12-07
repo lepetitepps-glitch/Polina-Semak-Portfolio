@@ -29,6 +29,11 @@ npm run build
 npm run typecheck
 ```
 
+## Changes after Figma
+
+The home page now opens on a blue first screen with a personal photo; the sketch-to-site
+drawing moved to "How I work", and a "Field notes" photo row was added.
+
 ## Pages
 
 | Address | Figma screen |
@@ -48,6 +53,7 @@ npm run typecheck
 - `components/`: header, footer, section grid, form, clock and other shared parts.
 - `app/globals.css`: colour and type tokens, blueprint grids.
 - `assets/images/`: images exported from Figma.
+- `assets/photos/`: Polina's own photos (shown black and white, colour on hover).
 
 ## Request form
 

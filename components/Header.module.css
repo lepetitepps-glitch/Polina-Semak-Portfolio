@@ -101,3 +101,24 @@
     border-bottom: 1px solid var(--hairline);
   }
 }
+
+.onBlue {
+  color: var(--surface);
+  border-bottom-color: rgb(244 243 239 / 0.35);
+}
+
+.onBlue .nav :global(.num),
+.onBlue .nav .navLabel {
+  color: var(--surface);
+}
+
+.onBlue > a:focus-visible,
+.onBlue > button:focus-visible,
+.onBlue .nav a:focus-visible {
+  outline-color: var(--surface);
+}
+
+/* The open phone menu stays light on every page. */
+.menu {
+  color: var(--text);
+}

@@ -1,0 +1,107 @@
+.visual {
+  width: 100%;
+  max-width: 830px;
+  align-self: flex-end;
+}
+
+.note {
+  margin-bottom: 4px;
+  text-align: right;
+}
+
+.morph {
+  position: relative;
+  aspect-ratio: 830 / 510;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.layerSite,
+.layerSite img,
+.layerSketch img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.layerSite img {
+  position: static;
+}
+
+.layerWire {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 33.37%;
+  width: 33.26%;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+/* The wireframe is drawn at the full width of the composition, then cropped to the strip. */
+.layerWire > div {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -100.36%;
+  width: 300.72%;
+}
+
+.layerWire img {
+  position: absolute;
+  left: 2.05%;
+  top: 2.55%;
+  width: 95.36%;
+  max-width: none;
+  height: 86.95%;
+}
+
+.layerSketch {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 33.37%;
+}
+
+.divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 33.37%;
+  width: 1px;
+  background: var(--blue);
+}
+
+.divider + .divider {
+  left: 66.63%;
+}
+
+.labels {
+  display: grid;
+  grid-template-columns: 277fr 276fr 277fr;
+  column-gap: 8px;
+  margin-top: 12px;
+}
+
+@media (max-width: 899px) {
+  .note {
+    display: none;
+  }
+
+  .morph {
+    aspect-ratio: 362 / 222;
+  }
+
+  .labels {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+}
+
+@media (max-width: 389px) {
+  .labels {
+    font-size: 12px;
+  }
+}
