@@ -198,7 +198,7 @@
 }
 
 figure.portrait {
-  --ratio: 3 / 4;
+  --ratio: 1440 / 1964;
   grid-column: 1 / span 4;
 }
 
