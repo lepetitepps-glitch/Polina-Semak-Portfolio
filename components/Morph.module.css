@@ -16,26 +16,28 @@
   background: var(--bg);
 }
 
-.layerSite,
-.layerSite img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.layerSite img {
-  position: static;
-}
-
-/* Without the scroll effect the two stages share the frame, half each. */
+/* The wireframe lies underneath, on the left of the line. */
 .layerWire {
   position: absolute;
   inset: 0;
   display: flex;
   flex-direction: column;
-  clip-path: inset(0 50% 0 0);
+}
+
+/* Without the scroll effect the two stages share the frame, half each. */
+.layerSite {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 0 0 50%);
+}
+
+.site,
+.site picture,
+.site img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .wireNav {
@@ -61,22 +63,37 @@
 }
 
 /*
- * Live: the wireframe fills the whole frame and wipes away,
- * left to right, behind a blue line (MorphStages).
+ * Live: the wireframe fills the whole frame and the finished site comes in
+ * from the right, behind a blue line (MorphStages). --line is where it stands.
  */
 .live {
-  --site: 0;
+  --line: 1;
 }
 
-.live .layerWire {
-  clip-path: inset(0 0 0 calc(var(--site) * 100%));
-  transition: clip-path 160ms ease-out;
+/*
+ * Only layers are moved, never repainted: the window slides right and the
+ * site inside it slides back by the same distance, so it stands still.
+ */
+.live .layerSite {
+  overflow: hidden;
+  clip-path: none;
+  translate: calc(var(--line) * 100%) 0;
+  will-change: translate;
+}
+
+.live .site {
+  translate: calc(var(--line) * -100%) 0;
+  will-change: translate;
 }
 
 /* The line stays, with a handle, so it is clear that it can be moved. */
 .live .divider {
-  left: calc(var(--site) * 100%);
-  transition: left 160ms ease-out;
+  left: 0;
+  width: 100%;
+  border-left: 1px solid var(--blue);
+  background: none;
+  translate: calc(var(--line) * 100%) 0;
+  will-change: translate;
 }
 
 .hint,
@@ -84,13 +101,13 @@
   display: none;
 }
 
-/* High up, where the wireframe has no text to cover. It stays inside the frame at both ends. */
+/* High up, where there is no text to cover. It stays inside the frame at both ends. */
 .live .divider::after {
   content: "";
   position: absolute;
   top: 24%;
   left: 0;
-  translate: calc(var(--site) * -100%) -50%;
+  translate: calc(var(--line) * -100%) -50%;
   width: 34px;
   height: 34px;
   border: 1.5px solid var(--surface);
@@ -104,7 +121,7 @@
 .live .hint {
   display: block;
   position: absolute;
-  right: 12px;
+  left: 12px;
   top: 21%;
   padding: 7px 12px;
   background: var(--surface);
@@ -158,13 +175,6 @@
   outline-offset: 3px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .live .layerWire,
-  .live .divider {
-    transition: none;
-  }
-}
-
 .live .labels span {
   color: var(--text-secondary);
   transition: color 250ms ease-out;
@@ -197,7 +207,7 @@
   }
 
   .live .hint {
-    right: 8px;
+    left: 8px;
     padding: 5px 8px;
     font-size: 11px;
   }

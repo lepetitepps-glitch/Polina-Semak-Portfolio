@@ -21,17 +21,19 @@ export function Morph() {
         wireframe → site
       </p>
       <div className={styles.morph}>
-        <div className={styles.layerSite}>
-          <ArtImage
-            desktop={site}
-            mobile={siteMobile}
-            alt="ClearPath Architecture concept: the first screen as a wireframe and as a finished design"
-            sizes={sizes}
-          />
-        </div>
         <div className={styles.layerWire} aria-hidden="true">
           <Image src={wireNav} alt="" sizes={sizes} className={styles.wireNav} />
           <Image src={wireMain} alt="" sizes={sizes} className={styles.wireMain} />
+        </div>
+        <div className={styles.layerSite}>
+          <div className={styles.site}>
+            <ArtImage
+              desktop={site}
+              mobile={siteMobile}
+              alt="ClearPath Architecture concept: the first screen as a wireframe and as a finished design"
+              sizes={sizes}
+            />
+          </div>
         </div>
         <span className={styles.divider} aria-hidden="true" />
         <span className={`mono ${styles.hint}`} aria-hidden="true">
@@ -42,7 +44,7 @@ export function Morph() {
           type="range"
           min="0"
           max="100"
-          defaultValue="2"
+          defaultValue="98"
           className={styles.range}
           aria-label="Change the wireframe into the finished site"
         />

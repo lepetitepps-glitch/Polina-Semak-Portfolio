@@ -2,10 +2,12 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 
-/** Where the line waits for the visitor: just inside the frame, left of the wireframe's text. */
-const START = 0.02;
+/** Where the line waits for the visitor: just inside the right edge, all wireframe. */
+const START = 0.98;
 /** A finger has to go this far sideways before it takes the line, in px. */
 const SWIPE = 6;
+/** Share of the remaining way the line covers on each frame: smooths a jumpy mouse. */
+const FOLLOW = 0.35;
 
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
 
@@ -40,15 +42,33 @@ export function MorphStages({
     let touchStart: { x: number; y: number } | null = null;
     let scheduled = 0;
 
-    const show = (site: number) => {
-      figure.style.setProperty("--site", String(site));
-      figure.dataset.stage = site > 0.5 ? "site" : "wire";
-      range.value = String(Math.round(site * 100));
+    let target = START;
+    let current = START;
+    let gliding = 0;
+
+    const paint = () => figure.style.setProperty("--line", current.toFixed(4));
+    const glide = () => {
+      current += (target - current) * FOLLOW;
+      if (Math.abs(target - current) < 0.001) current = target;
+      paint();
+      gliding = current === target ? 0 : requestAnimationFrame(glide);
     };
-    const take = (site: number) => {
+    /** `line` is where the line stands: wireframe on its left, site on its right. */
+    const show = (line: number) => {
+      target = line;
+      if (still) {
+        current = line;
+        paint();
+      } else {
+        gliding ||= requestAnimationFrame(glide);
+      }
+      figure.dataset.stage = line < 0.5 ? "site" : "wire";
+      range.value = String(Math.round(line * 100));
+    };
+    const take = (line: number) => {
       taken = true;
       figure.dataset.taken = "";
-      show(site);
+      show(line);
     };
     const takeAt = (clientX: number) => {
       const box = frame.getBoundingClientRect();
@@ -79,7 +99,7 @@ export function MorphStages({
       // 0 as the picture enters from below, 1 as it leaves at the top.
       const passed = (window.innerHeight - box.top) / (window.innerHeight + box.height);
       // 40% wireframe, 20% change, 40% finished site.
-      show(clamp((passed - 0.4) / 0.2));
+      show(1 - clamp((passed - 0.4) / 0.2));
     };
     const schedule = () => {
       scheduled ||= requestAnimationFrame(update);
@@ -88,6 +108,7 @@ export function MorphStages({
 
     figure.classList.add(classes.live);
     if (!mouse) figure.classList.add(classes.touch);
+    paint();
     show(START);
     frame.addEventListener("pointerdown", down);
     frame.addEventListener("pointermove", move);
@@ -102,6 +123,7 @@ export function MorphStages({
 
     return () => {
       cancelAnimationFrame(scheduled);
+      cancelAnimationFrame(gliding);
       frame.removeEventListener("pointerdown", down);
       frame.removeEventListener("pointermove", move);
       frame.removeEventListener("pointerup", up);
