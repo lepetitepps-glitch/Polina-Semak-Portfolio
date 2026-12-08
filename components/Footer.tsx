@@ -19,7 +19,7 @@ export function Footer() {
           ))}
         </ul>
       </nav>
-      <p className={`mono muted ${styles.legal}`}>(Vancouver, WA)&nbsp; © 2026</p>
+      <p className={`mono muted ${styles.legal}`}>(Vancouver, WA)&nbsp; © 2027</p>
     </footer>
   );
 }

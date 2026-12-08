@@ -14,7 +14,7 @@ export function Hero() {
           <div className={styles.topRow}>
             <p className={styles.captions}>
               <span className="num">01</span>
-              <span className={`mono ${styles.year}`}>(Portfolio 2026)</span>
+              <span className={`mono ${styles.year}`}>(Portfolio 2027)</span>
             </p>
             <VancouverClock className={styles.clock} />
           </div>

@@ -16,7 +16,7 @@ export function TitleBlock({
         <li>{sheet}</li>
         <li>Scale 1:1</li>
         <li>Drawn by P. Semak</li>
-        <li>Rev. 2026</li>
+        <li>Rev. 2027</li>
       </ul>
     </div>
   );
