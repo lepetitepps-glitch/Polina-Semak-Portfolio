@@ -66,6 +66,20 @@ const projects: Project[] = [
   },
 ];
 
+function Shot({ project }: { project: Project }) {
+  return (
+    <ProjectShot
+      image={project.image}
+      colour={project.colour}
+      alt={`Screen of ${project.name}`}
+      sizes="(min-width: 900px) 586px, 100vw"
+      ratio={586 / 366}
+      mobileRatio={362 / 226}
+      focusable={!project.href}
+    />
+  );
+}
+
 export default function Work() {
   return (
     <>
@@ -81,14 +95,14 @@ export default function Work() {
         <ul className={styles.grid}>
           {projects.map((project) => (
             <li key={project.name} className={styles.card}>
-              <ProjectShot
-                image={project.image}
-                colour={project.colour}
-                alt={`Screen of ${project.name}`}
-                sizes="(min-width: 900px) 586px, 100vw"
-                ratio={586 / 366}
-                mobileRatio={362 / 226}
-              />
+              {project.href ? (
+                // The text link below is the one for keyboards and screen readers.
+                <Link href={project.href} tabIndex={-1} aria-hidden="true">
+                  <Shot project={project} />
+                </Link>
+              ) : (
+                <Shot project={project} />
+              )}
               <p className={`mono ${styles.tags}`}>
                 <span className="blue">({project.kind})</span>
                 <span className="muted">({project.niche})</span>

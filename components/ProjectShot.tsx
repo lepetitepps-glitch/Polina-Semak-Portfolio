@@ -24,6 +24,9 @@ type Props = {
   hint?: string;
   dimensionTop?: { image: StaticImageData; label: string };
   dimensionSide?: { image: StaticImageData; label: string };
+  /** Off when a link around the screenshot already handles it. */
+  focusable?: boolean;
+  priority?: boolean;
 };
 
 /** A project screenshot: black and white with grain, colour on hover. */
@@ -40,8 +43,10 @@ export function ProjectShot({
   hint,
   dimensionTop,
   dimensionSide,
+  focusable = true,
+  priority,
 }: Props) {
-  const interactive = Boolean(colour || markersOnHover);
+  const interactive = focusable && Boolean(colour || markersOnHover);
   return (
     <div
       className={`${styles.shot} ${markersOnHover ? styles.onHover : ""}`}
@@ -54,7 +59,7 @@ export function ProjectShot({
       tabIndex={interactive ? 0 : undefined}
     >
       <div className={styles.screen}>
-        <ArtImage desktop={image} mobile={mobile} alt={alt} sizes={sizes} className={styles.image} />
+        <ArtImage desktop={image} mobile={mobile} alt={alt} sizes={sizes} className={styles.image} priority={priority} />
         {colour && (
           <Image src={colour} alt="" sizes={sizes} quality={90} className={styles.colour} />
         )}
@@ -67,6 +72,7 @@ export function ProjectShot({
           className={`num ${styles.marker} ${marker.mobile ? "" : styles.desktopOnly}`}
           style={
             {
+              "--i": index,
               "--x": `${marker.desktop[0]}%`,
               "--y": `${marker.desktop[1]}%`,
               "--mx": marker.mobile ? `${marker.mobile[0]}%` : undefined,

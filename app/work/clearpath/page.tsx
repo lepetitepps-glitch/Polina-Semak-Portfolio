@@ -21,7 +21,6 @@ import fig4 from "@/assets/images/case-fig4.png";
 import fig4Mobile from "@/assets/images/case-fig4-mobile.png";
 import fig5 from "@/assets/images/case-fig5.png";
 import hero from "@/assets/images/case-hero.png";
-import heroMobile from "@/assets/images/case-hero-mobile.png";
 import dimensionTop from "@/assets/images/dimension-1920.svg";
 import dimensionSide from "@/assets/images/dimension-first-screen.svg";
 
@@ -122,11 +121,14 @@ export default function ClearPathCase() {
           ))}
         </dl>
         <div className={styles.hero}>
-          <ArtImage
-            desktop={hero}
-            mobile={heroMobile}
+          <ProjectShot
+            image={hero}
+            mobile={fig5}
+            colour={colour}
             alt="First screen of the ClearPath Architecture concept website"
             sizes="(min-width: 900px) 1440px, 100vw"
+            ratio={16 / 9}
+            mobileRatio={688 / 1182}
             priority
           />
         </div>
@@ -193,6 +195,8 @@ export default function ClearPathCase() {
                 { desktop: [29.3, 11.8] },
                 { desktop: [95.3, 91.7] },
               ]}
+              markersOnHover
+              hint="Hover: my decisions 1–4"
               dimensionTop={{ image: dimensionTop, label: "1920" }}
               dimensionSide={{ image: dimensionSide, label: "FIRST SCREEN" }}
             />

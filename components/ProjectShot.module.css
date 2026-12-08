@@ -35,7 +35,9 @@
   border-radius: 50%;
   background: var(--blue);
   color: var(--white);
-  transition: opacity 250ms ease-out;
+  transition:
+    opacity 250ms ease-out,
+    scale 250ms ease-out;
 }
 
 .hint {
@@ -110,11 +112,15 @@
 
   .onHover .marker {
     opacity: 0;
+    scale: 0.4;
   }
 
   .onHover:hover .marker,
   .onHover:focus-visible .marker {
     opacity: 1;
+    scale: 1;
+    /* Decisions appear one after another: 1, 2, 3, 4. */
+    transition-delay: calc(var(--i) * 160ms);
   }
 
   .shot:hover .hint,
@@ -147,5 +153,12 @@
   .top,
   .side {
     display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marker {
+    scale: 1 !important;
+    transition: none !important;
   }
 }

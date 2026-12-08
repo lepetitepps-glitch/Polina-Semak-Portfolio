@@ -44,13 +44,10 @@
 
 .hero {
   align-self: stretch;
-  position: relative;
-  aspect-ratio: 16 / 9;
   margin-top: 56px;
   border: 1px solid var(--hairline);
 }
 
-.hero img,
 .screen img,
 .phoneScreen img {
   position: absolute;
@@ -243,8 +240,14 @@
     padding-block: 10px;
   }
 
+  /* The phone version of the concept, shown whole and at phone size. */
   .hero {
-    aspect-ratio: 362 / 420;
+    align-self: center;
+    width: min(100%, 300px);
+  }
+
+  .hero img {
+    object-position: top;
   }
 
   .split,
