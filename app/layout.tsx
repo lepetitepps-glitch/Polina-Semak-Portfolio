@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Homemade_Apple, IBM_Plex_Mono, Inter_Tight } from "next/font/google";
 import type { ReactNode } from "react";
 import { Footer } from "@/components/Footer";
+import { ScrollColour } from "@/components/ScrollColour";
 import { Header } from "@/components/Header";
 import "./globals.css";
 
@@ -57,6 +58,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <Header />
         <main id="main">{children}</main>
         <Footer />
+        <ScrollColour />
       </body>
     </html>
   );

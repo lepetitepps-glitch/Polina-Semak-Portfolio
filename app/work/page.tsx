@@ -10,6 +10,8 @@ import styles from "./work.module.css";
 
 import clearpathColour from "@/assets/images/clearpath-home-colour.png";
 import corelogixColour from "@/assets/images/corelogix-home-colour.png";
+import clearpathMobile from "@/assets/images/case-fig5-colour.png";
+import corelogixMobile from "@/assets/images/corelogix-mobile.png";
 import clearpath from "@/assets/images/work-clearpath.png";
 import corelogix from "@/assets/images/work-corelogix.png";
 import tustanApp from "@/assets/images/work-tustan-app.png";
@@ -27,6 +29,8 @@ type Project = {
   summary: string;
   image: StaticImageData;
   colour?: StaticImageData;
+  mobile?: StaticImageData;
+  mobileRatio?: number;
   href?: string;
 };
 
@@ -38,6 +42,8 @@ const projects: Project[] = [
     summary: "A concept site for an architecture studio, built as a path to a feasibility study request.",
     image: clearpath,
     colour: clearpathColour,
+    mobile: clearpathMobile,
+    mobileRatio: 804 / 1381,
     href: "/work/clearpath",
   },
   {
@@ -48,6 +54,8 @@ const projects: Project[] = [
       "A site that is easy to use and bold enough that a building materials supplier stands out and gets remembered.",
     image: corelogix,
     colour: corelogixColour,
+    mobile: corelogixMobile,
+    mobileRatio: 808 / 1610,
   },
   {
     name: "Tustan Locksmith",
@@ -71,10 +79,11 @@ function Shot({ project }: { project: Project }) {
     <ProjectShot
       image={project.image}
       colour={project.colour}
+      mobile={project.mobile}
       alt={`Screen of ${project.name}`}
       sizes="(min-width: 900px) 586px, 100vw"
       ratio={586 / 366}
-      mobileRatio={362 / 226}
+      mobileRatio={project.mobileRatio ?? 362 / 226}
       focusable={!project.href}
     />
   );

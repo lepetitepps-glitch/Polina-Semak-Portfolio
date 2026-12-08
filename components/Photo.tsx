@@ -15,7 +15,7 @@ type Props = {
 export function Photo({ src, alt, sizes, caption, priority, className }: Props) {
   return (
     <figure className={[styles.photo, className].filter(Boolean).join(" ")}>
-      <div className={styles.frame}>
+      <div className={styles.frame} data-scroll-colour="">
         <Image
           src={src}
           alt={alt}

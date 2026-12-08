@@ -1,4 +1,4 @@
-import Image, { type StaticImageData } from "next/image";
+import type { StaticImageData } from "next/image";
 import { ArtImage } from "./ArtImage";
 import styles from "./ProjectShot.module.css";
 
@@ -10,6 +10,7 @@ type Marker = {
 
 type Props = {
   image: StaticImageData;
+  /** The phone version of the screen, in colour: CSS makes it black and white. */
   mobile?: StaticImageData;
   /** The original colour screen, faded in on hover. */
   colour?: StaticImageData;
@@ -49,7 +50,13 @@ export function ProjectShot({
   const interactive = focusable && Boolean(colour || markersOnHover);
   return (
     <div
-      className={`${styles.shot} ${markersOnHover ? styles.onHover : ""}`}
+      className={[
+        styles.shot,
+        markersOnHover && styles.onHover,
+        mobile && styles.phoneScreen,
+      ]
+        .filter(Boolean)
+        .join(" ")}
       style={
         {
           "--ratio": ratio,
@@ -57,11 +64,18 @@ export function ProjectShot({
         } as React.CSSProperties
       }
       tabIndex={interactive ? 0 : undefined}
+      data-scroll-colour={colour ? "" : undefined}
     >
       <div className={styles.screen}>
         <ArtImage desktop={image} mobile={mobile} alt={alt} sizes={sizes} className={styles.image} priority={priority} />
         {colour && (
-          <Image src={colour} alt="" sizes={sizes} quality={90} className={styles.colour} />
+          <ArtImage
+            desktop={colour}
+            mobile={mobile}
+            alt=""
+            sizes={sizes}
+            className={styles.colour}
+          />
         )}
       </div>
 

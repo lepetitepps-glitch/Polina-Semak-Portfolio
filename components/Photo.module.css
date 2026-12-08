@@ -45,3 +45,14 @@
     opacity: 0.15;
   }
 }
+
+/* No hover on phones: colour arrives while the photo is in the middle (ScrollColour). */
+@media (hover: none), (max-width: 899px) {
+  .frame[data-lit] .image {
+    filter: none;
+  }
+
+  .frame[data-lit]::after {
+    opacity: 0.15;
+  }
+}

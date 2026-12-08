@@ -14,11 +14,12 @@ import styles from "./home.module.css";
 
 import clearpath from "@/assets/images/clearpath-home.png";
 import clearpathColour from "@/assets/images/clearpath-home-colour.png";
-import clearpathMobile from "@/assets/images/clearpath-home-mobile.png";
+import clearpathMobile from "@/assets/images/case-fig5-colour.png";
 import corelogix from "@/assets/images/corelogix-home.png";
 import corelogixColour from "@/assets/images/corelogix-home-colour.png";
 import dimensionTop from "@/assets/images/dimension-1920.svg";
 import dimensionSide from "@/assets/images/dimension-first-screen.svg";
+import corelogixMobile from "@/assets/images/corelogix-mobile.png";
 import gallery from "@/assets/photos/gallery.jpg";
 import circle from "@/assets/images/proof-circle.svg";
 import circleMobile from "@/assets/images/proof-circle-mobile.svg";
@@ -84,13 +85,13 @@ export default function Home() {
           alt="First screen of the ClearPath Architecture concept website"
           sizes="(min-width: 900px) 1196px, 100vw"
           ratio={1196 / 672}
-          mobileRatio={362 / 222}
+          mobileRatio={804 / 1381}
           markersOnHover
           markers={[
-            { desktop: [19.9, 80.5], mobile: [19.3, 75.7] },
-            { desktop: [7.9, 44], mobile: [3.9, 39.6] },
-            { desktop: [29.3, 11.8], mobile: [29.8, 7.2] },
-            { desktop: [95.3, 91.7], mobile: [92.3, 87.4] },
+            { desktop: [19.9, 80.5], mobile: [85.5, 85] },
+            { desktop: [7.9, 44], mobile: [80, 55.5] },
+            { desktop: [29.3, 11.8], mobile: [73, 6.5] },
+            { desktop: [95.3, 91.7], mobile: [89, 93] },
           ]}
           hint="Hover: my decisions 1–4"
           dimensionTop={{ image: dimensionTop, label: "1920" }}
@@ -159,10 +160,12 @@ export default function Home() {
           <div className={styles.secondShot}>
             <ProjectShot
               image={corelogix}
+              mobile={corelogixMobile}
               colour={corelogixColour}
               alt="First screen of the Core Logix concept website"
               sizes="(min-width: 900px) 708px, 100vw"
               ratio={708 / 406}
+              mobileRatio={808 / 1610}
             />
           </div>
         </div>

@@ -129,6 +129,13 @@
   }
 }
 
+/* No hover on phones: colour arrives while the screen is in the middle (ScrollColour). */
+@media (hover: none), (max-width: 899px) {
+  .shot[data-lit] .colour {
+    opacity: 1;
+  }
+}
+
 /* Touch screens have no hover: show the decisions, skip the hint. */
 @media (hover: none) {
   .hint {
@@ -139,6 +146,21 @@
 @media (max-width: 899px) {
   .screen {
     aspect-ratio: var(--mobile-ratio);
+  }
+
+  /* A phone version is shown at phone size, not stretched. */
+  .phoneScreen {
+    width: min(100%, 300px);
+    margin-inline: auto;
+  }
+
+  .phoneScreen .image {
+    filter: grayscale(1);
+  }
+
+  .phoneScreen .image,
+  .phoneScreen .colour {
+    object-position: top;
   }
 
   .marker {
