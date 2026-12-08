@@ -31,7 +31,7 @@ export function FieldNotes() {
         <p className={`mono muted ${styles.margin}`}>(Field notes)</p>
         <div className={styles.content} data-reveal-group="">
           <h2 className="h2">Buildings I stop for</h2>
-          <ul className={styles.strip}>
+          <ul className={styles.strip} data-swipe="">
             {notes.map((note) => (
               <li key={note.caption}>
                 <Photo {...note} sizes="(min-width: 900px) 390px, 80vw" />
