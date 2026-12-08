@@ -32,7 +32,7 @@ npm run typecheck
 ## Changes after Figma
 
 The home page now opens on a blue first screen with a personal photo; the drawing in
-"How I work" now turns the ClearPath wireframe into the finished design as you scroll, and a
+"How I work" now turns the ClearPath wireframe into the finished design (drag with a mouse or finger; phones also change it on scroll), and a
 "Field notes" photo row was added.
 
 ## Pages

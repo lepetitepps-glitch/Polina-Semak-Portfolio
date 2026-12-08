@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { ArtImage } from "./ArtImage";
-import { MorphScroll } from "./MorphScroll";
+import { MorphStages } from "./MorphStages";
 import styles from "./Morph.module.css";
 
 import site from "@/assets/images/hero-site.png";
@@ -13,7 +13,10 @@ const sizes = "(min-width: 900px) 830px, 100vw";
 /** One first screen in two stages: the wireframe and the finished site. */
 export function Morph() {
   return (
-    <MorphScroll className={styles.visual} liveClass={styles.live}>
+    <MorphStages
+      className={styles.visual}
+      classes={{ live: styles.live, touch: styles.touch }}
+    >
       <p className={`hand ${styles.note}`} aria-hidden="true">
         wireframe → site
       </p>
@@ -31,11 +34,23 @@ export function Morph() {
           <Image src={wireMain} alt="" sizes={sizes} className={styles.wireMain} />
         </div>
         <span className={styles.divider} aria-hidden="true" />
+        <span className={`mono ${styles.hint}`} aria-hidden="true">
+          <span className={styles.withMouse}>(Move across)</span>
+          <span className={styles.withFinger}>(Swipe across)</span>
+        </span>
+        <input
+          type="range"
+          min="0"
+          max="100"
+          defaultValue="2"
+          className={styles.range}
+          aria-label="Change the wireframe into the finished site"
+        />
       </div>
       <figcaption className={`mono ${styles.labels}`}>
         <span>A · Wireframe</span>
         <span>B · Site</span>
       </figcaption>
-    </MorphScroll>
+    </MorphStages>
   );
 }

@@ -61,8 +61,8 @@
 }
 
 /*
- * Live: the wireframe fills the whole frame and the scroll wipes it away,
- * left to right, behind a blue line (MorphScroll).
+ * Live: the wireframe fills the whole frame and wipes away,
+ * left to right, behind a blue line (MorphStages).
  */
 .live {
   --site: 0;
@@ -70,12 +70,99 @@
 
 .live .layerWire {
   clip-path: inset(0 0 0 calc(var(--site) * 100%));
+  transition: clip-path 160ms ease-out;
 }
 
-/* The line is only there while it is moving across. */
+/* The line stays, with a handle, so it is clear that it can be moved. */
 .live .divider {
   left: calc(var(--site) * 100%);
-  opacity: clamp(0, min(var(--site), 1 - var(--site)) * 20, 1);
+  transition: left 160ms ease-out;
+}
+
+.hint,
+.range {
+  display: none;
+}
+
+/* High up, where the wireframe has no text to cover. It stays inside the frame at both ends. */
+.live .divider::after {
+  content: "↔";
+  position: absolute;
+  top: 24%;
+  left: 0;
+  translate: calc(var(--site) * -100%) -50%;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1.5px solid var(--surface);
+  border-radius: 50%;
+  background: var(--blue);
+  color: var(--white);
+}
+
+.live .hint {
+  display: block;
+  position: absolute;
+  right: 12px;
+  top: 21%;
+  padding: 7px 12px;
+  background: var(--surface);
+  transition: opacity 250ms ease-out;
+}
+
+.live:not(.touch) .morph:hover .hint,
+.live[data-taken] .hint {
+  opacity: 0;
+}
+
+.withFinger,
+.touch .withMouse {
+  display: none;
+}
+
+.touch .withFinger {
+  display: inline;
+}
+
+/* An invisible slider over the picture, for the keyboard and screen readers. */
+.live .range {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+}
+
+/* Fingers are read from the frame, so up and down still scrolls the page. */
+.touch .range {
+  pointer-events: none;
+}
+
+.touch .morph {
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.touch .morph img {
+  pointer-events: none;
+}
+
+.live .morph:has(.range:focus-visible) {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live .layerWire,
+  .live .divider {
+    transition: none;
+  }
 }
 
 .live .labels span {
@@ -102,5 +189,16 @@
 
   .morph {
     aspect-ratio: 362 / 222;
+  }
+
+  .live .divider::after {
+    width: 28px;
+    height: 28px;
+  }
+
+  .live .hint {
+    right: 8px;
+    padding: 5px 8px;
+    font-size: 11px;
   }
 }
