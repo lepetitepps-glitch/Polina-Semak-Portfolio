@@ -159,7 +159,7 @@ export default function Home() {
               alt="First screen of the Core Logix concept website"
               sizes="(min-width: 900px) 708px, 100vw"
               ratio={708 / 406}
-              mobileRatio={808 / 1610}
+              mobileRatio={808 / 1432}
             />
           </div>
         </div>

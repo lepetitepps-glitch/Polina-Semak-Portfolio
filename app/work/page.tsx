@@ -55,7 +55,7 @@ const projects: Project[] = [
     image: corelogix,
     colour: corelogixColour,
     mobile: corelogixMobile,
-    mobileRatio: 808 / 1610,
+    mobileRatio: 808 / 1432,
   },
   {
     name: "Tustan Locksmith",
