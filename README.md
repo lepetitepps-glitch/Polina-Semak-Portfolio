@@ -31,8 +31,9 @@ npm run typecheck
 
 ## Changes after Figma
 
-The home page now opens on a blue first screen with a personal photo; the sketch-to-site
-drawing moved to "How I work", and a "Field notes" photo row was added.
+The home page now opens on a blue first screen with a personal photo; the drawing in
+"How I work" now turns the ClearPath wireframe into the finished design as you scroll, and a
+"Field notes" photo row was added.
 
 ## Pages
 

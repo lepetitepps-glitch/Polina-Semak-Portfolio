@@ -1,48 +1,41 @@
+import Image from "next/image";
 import { ArtImage } from "./ArtImage";
+import { MorphScroll } from "./MorphScroll";
 import styles from "./Morph.module.css";
 
 import site from "@/assets/images/hero-site.png";
 import siteMobile from "@/assets/images/hero-site-mobile.png";
-import sketch from "@/assets/images/hero-sketch.png";
-import sketchMobile from "@/assets/images/hero-sketch-mobile.png";
-import wireframe from "@/assets/images/hero-wireframe.svg";
-import wireframeMobile from "@/assets/images/hero-wireframe-mobile.svg";
+import wireMain from "@/assets/images/wireframe-main.png";
+import wireNav from "@/assets/images/wireframe-nav.png";
 
-/** One screen in three stages: sketch, wireframe, finished site. */
+const sizes = "(min-width: 900px) 830px, 100vw";
+
+/** One first screen in two stages: the wireframe and the finished site. */
 export function Morph() {
   return (
-    <figure className={styles.visual}>
+    <MorphScroll className={styles.visual} liveClass={styles.live}>
       <p className={`hand ${styles.note}`} aria-hidden="true">
-        sketch → wireframe → site
+        wireframe → site
       </p>
       <div className={styles.morph}>
         <div className={styles.layerSite}>
           <ArtImage
             desktop={site}
             mobile={siteMobile}
-            alt="ClearPath Architecture concept: sketch, wireframe and finished first screen side by side"
-            sizes="(min-width: 900px) 830px, 100vw"
+            alt="ClearPath Architecture concept: the first screen as a wireframe and as a finished design"
+            sizes={sizes}
           />
         </div>
         <div className={styles.layerWire} aria-hidden="true">
-          <div>
-            <picture>
-              <source media="(max-width: 899px)" srcSet={wireframeMobile.src} />
-              <img src={wireframe.src} alt="" />
-            </picture>
-          </div>
+          <Image src={wireNav} alt="" sizes={sizes} className={styles.wireNav} />
+          <Image src={wireMain} alt="" sizes={sizes} className={styles.wireMain} />
         </div>
-        <div className={styles.layerSketch} aria-hidden="true">
-          <ArtImage desktop={sketch} mobile={sketchMobile} alt="" sizes="277px" />
-        </div>
-        <span className={styles.divider} aria-hidden="true" />
         <span className={styles.divider} aria-hidden="true" />
       </div>
       <figcaption className={`mono ${styles.labels}`}>
-        <span>A · Sketch</span>
-        <span>B · Wireframe</span>
-        <span>C · Site</span>
+        <span>A · Wireframe</span>
+        <span>B · Site</span>
       </figcaption>
-    </figure>
+    </MorphScroll>
   );
 }

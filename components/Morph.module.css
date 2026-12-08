@@ -17,8 +17,7 @@
 }
 
 .layerSite,
-.layerSite img,
-.layerSketch img {
+.layerSite img {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -30,58 +29,68 @@
   position: static;
 }
 
+/* Without the scroll effect the two stages share the frame, half each. */
 .layerWire {
   position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 33.37%;
-  width: 33.26%;
-  overflow: hidden;
-  background: var(--bg);
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  clip-path: inset(0 50% 0 0);
 }
 
-/* The wireframe is drawn at the full width of the composition, then cropped to the strip. */
-.layerWire > div {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: -100.36%;
-  width: 300.72%;
+.wireNav {
+  flex: none;
+  width: 100%;
+  height: auto;
 }
 
-.layerWire img {
-  position: absolute;
-  left: 2.05%;
-  top: 2.55%;
-  width: 95.36%;
-  max-width: none;
-  height: 86.95%;
-}
-
-.layerSketch {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 33.37%;
+.wireMain {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  object-fit: cover;
 }
 
 .divider {
   position: absolute;
   top: 0;
   bottom: 0;
-  left: 33.37%;
+  left: 50%;
   width: 1px;
   background: var(--blue);
 }
 
-.divider + .divider {
-  left: 66.63%;
+/*
+ * Live: the wireframe fills the whole frame and the scroll wipes it away,
+ * left to right, behind a blue line (MorphScroll).
+ */
+.live {
+  --site: 0;
+}
+
+.live .layerWire {
+  clip-path: inset(0 0 0 calc(var(--site) * 100%));
+}
+
+/* The line is only there while it is moving across. */
+.live .divider {
+  left: calc(var(--site) * 100%);
+  opacity: clamp(0, min(var(--site), 1 - var(--site)) * 20, 1);
+}
+
+.live .labels span {
+  color: var(--text-secondary);
+  transition: color 250ms ease-out;
+}
+
+.live[data-stage="wire"] .labels span:nth-child(1),
+.live[data-stage="site"] .labels span:nth-child(2) {
+  color: var(--blue);
 }
 
 .labels {
   display: grid;
-  grid-template-columns: 277fr 276fr 277fr;
+  grid-template-columns: 1fr 1fr;
   column-gap: 8px;
   margin-top: 12px;
 }
@@ -93,15 +102,5 @@
 
   .morph {
     aspect-ratio: 362 / 222;
-  }
-
-  .labels {
-    grid-template-columns: 1fr 1fr 1fr;
-  }
-}
-
-@media (max-width: 389px) {
-  .labels {
-    font-size: 12px;
   }
 }

@@ -5,6 +5,7 @@ import { Hero } from "@/components/Hero";
 import { Morph } from "@/components/Morph";
 import { Photo } from "@/components/Photo";
 import { ProcessSteps } from "@/components/ProcessSteps";
+import { ProofCircle } from "@/components/ProofCircle";
 import { ProjectShot } from "@/components/ProjectShot";
 import { RfiSection } from "@/components/RfiSection";
 import { Rows } from "@/components/Rows";
@@ -21,8 +22,6 @@ import dimensionTop from "@/assets/images/dimension-1920.svg";
 import dimensionSide from "@/assets/images/dimension-first-screen.svg";
 import corelogixMobile from "@/assets/images/corelogix-mobile.png";
 import gallery from "@/assets/photos/gallery.jpg";
-import circle from "@/assets/images/proof-circle.svg";
-import circleMobile from "@/assets/images/proof-circle-mobile.svg";
 
 const decisions = [
   "CTA above the fold: “see feasibility today”",
@@ -54,12 +53,9 @@ export default function Home() {
 
       <Section num="02" label="Proof" sheet="A-01 · 02/09" spacing="proof" gap={48}>
         <div className={styles.proof}>
-          <p className={styles.number}>
+          <p className={styles.number} data-draw="">
             ~20%
-            <picture>
-              <source media="(max-width: 899px)" srcSet={circleMobile.src} />
-              <img src={circle.src} alt="" />
-            </picture>
+            <ProofCircle wide={styles.circleWide} narrow={styles.circleNarrow} />
           </p>
           <div className={styles.proofText}>
             <h2 className="h3">more inquiries reported by Tustan Locksmith after my redesign</h2>

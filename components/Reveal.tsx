@@ -8,9 +8,10 @@ const STEP = 42;
 const LONGEST_DELAY = 252;
 
 /**
- * Two quiet scroll effects.
+ * Three quiet scroll effects.
  * A block assembles from sand the first time it comes into view,
- * and a picture that has just been passed steps back a little.
+ * blueprint lines (data-draw) are drawn, and a picture that has just been
+ * passed steps back a little.
  *
  * Nothing is hidden by the server: only what is still below the screen waits,
  * and anything marked data-still (prices, buttons) never waits at all.
@@ -64,6 +65,24 @@ export function Reveal() {
     };
     document.addEventListener("animationend", settle);
 
+    const lines = Array.from(document.querySelectorAll<HTMLElement>("[data-draw]")).filter(
+      (line) => line.getClientRects().length && line.getBoundingClientRect().top >= window.innerHeight,
+    );
+    const draw = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          draw.unobserve(entry.target);
+          (entry.target as HTMLElement).dataset.draw = "in";
+        }
+      },
+      { rootMargin: "0px 0px -15% 0px" },
+    );
+    lines.forEach((line) => {
+      line.dataset.draw = "wait";
+      draw.observe(line);
+    });
+
     const focus = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -79,9 +98,11 @@ export function Reveal() {
 
     return () => {
       arrive.disconnect();
+      draw.disconnect();
       focus.disconnect();
       document.removeEventListener("animationend", settle);
       waiting.forEach((element) => delete element.dataset.reveal);
+      lines.forEach((line) => (line.dataset.draw = ""));
     };
   }, [pathname]);
 

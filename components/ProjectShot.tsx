@@ -105,14 +105,14 @@ export function ProjectShot({
       )}
 
       {dimensionTop && (
-        <div className={styles.top} aria-hidden="true">
+        <div className={styles.top} aria-hidden="true" data-draw="">
           <span className="num">{dimensionTop.label}</span>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={dimensionTop.image.src} alt="" />
         </div>
       )}
       {dimensionSide && (
-        <div className={styles.side} aria-hidden="true">
+        <div className={styles.side} aria-hidden="true" data-draw="">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={dimensionSide.image.src} alt="" />
           <span className="num">{dimensionSide.label}</span>

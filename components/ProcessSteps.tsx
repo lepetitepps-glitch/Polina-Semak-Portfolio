@@ -21,7 +21,12 @@ export function ProcessSteps() {
       <p className={`mono muted ${styles.phase} ${styles.website}`}>(Website)</p>
       <ol className={styles.steps}>
         {steps.map((step, index) => (
-          <li key={step.title} className={styles.step}>
+          <li
+            key={step.title}
+            className={styles.step}
+            data-draw=""
+            style={{ "--i": index } as React.CSSProperties}
+          >
             <span className="num">{String(index + 1).padStart(2, "0")}</span>
             <h3 className={`h3 ${styles.title}`}>{step.title}</h3>
             <p className="bodyS">{step.text}</p>

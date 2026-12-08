@@ -104,6 +104,31 @@
   }
 }
 
+/* Dimension lines are drawn from the middle out to their arrows (Reveal). */
+.top[data-draw="wait"] img {
+  clip-path: inset(0 50%);
+}
+
+.side[data-draw="wait"] img {
+  clip-path: inset(50% 0);
+}
+
+.top[data-draw="wait"] span,
+.side[data-draw="wait"] span {
+  opacity: 0;
+}
+
+.top[data-draw="in"] img,
+.side[data-draw="in"] img {
+  clip-path: inset(0);
+  transition: clip-path 700ms ease-in-out 250ms;
+}
+
+.top[data-draw="in"] span,
+.side[data-draw="in"] span {
+  transition: opacity 300ms ease-out 750ms;
+}
+
 @media (hover: hover) and (min-width: 900px) {
   .shot:hover .colour,
   .shot:focus-visible .colour {
