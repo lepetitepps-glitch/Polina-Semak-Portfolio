@@ -153,9 +153,20 @@
   color: var(--surface);
 }
 
-@media (min-width: 900px) and (max-width: 1299px) {
+/* Where the four cells do not fit in one line, they make two rows of two. */
+@media (max-width: 1299px) {
   .stamp {
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-self: stretch;
+  }
+
+  .stamp li:nth-child(3) {
+    border-left: 0;
+  }
+
+  .stamp li:nth-child(n + 3) {
+    border-top: 1px solid var(--surface);
   }
 }
 
@@ -194,22 +205,15 @@
     gap: 20px;
   }
 
-  .stamp {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-self: stretch;
-  }
-
-  .stamp li:nth-child(3) {
-    border-left: 0;
-  }
-
-  .stamp li:nth-child(n + 3) {
-    border-top: 1px solid var(--surface);
-  }
-
   .availability {
     flex-direction: column;
     margin-top: 12px;
+  }
+}
+
+/* On the narrowest phones the cells need a little less air to stay in the frame. */
+@media (max-width: 359px) {
+  .stamp li {
+    padding-inline: 10px;
   }
 }
