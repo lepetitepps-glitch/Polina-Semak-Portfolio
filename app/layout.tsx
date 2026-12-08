@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Homemade_Apple, IBM_Plex_Mono, Inter_Tight } from "next/font/google";
+import { Homemade_Apple, IBM_Plex_Mono, Inter_Tight, Nanum_Pen_Script } from "next/font/google";
 import type { ReactNode } from "react";
 import { Footer } from "@/components/Footer";
 import { Reveal } from "@/components/Reveal";
@@ -19,6 +19,13 @@ const homemade = Homemade_Apple({
   variable: "--font-homemade",
 });
 
+// The big marker figure on the home page.
+const nanum = Nanum_Pen_Script({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-marker",
+});
+
 export const metadata: Metadata = {
   title: {
     default: "Polina Semak — Websites for architecture studios",
@@ -36,7 +43,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en"
-      className={`${interTight.variable} ${plexMono.variable} ${homemade.variable}`}
+      className={`${interTight.variable} ${plexMono.variable} ${homemade.variable} ${nanum.variable}`}
       data-scroll-behavior="smooth"
     >
       <body>

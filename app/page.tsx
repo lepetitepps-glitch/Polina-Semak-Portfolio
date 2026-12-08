@@ -5,7 +5,6 @@ import { Hero } from "@/components/Hero";
 import { Morph } from "@/components/Morph";
 import { Photo } from "@/components/Photo";
 import { ProcessSteps } from "@/components/ProcessSteps";
-import { ProofCircle } from "@/components/ProofCircle";
 import { ProjectShot } from "@/components/ProjectShot";
 import { RfiSection } from "@/components/RfiSection";
 import { Rows } from "@/components/Rows";
@@ -56,7 +55,6 @@ export default function Home() {
         <div className={styles.proof}>
           <p className={styles.number} data-draw="">
             ~20%
-            <ProofCircle wide={styles.circleWide} narrow={styles.circleNarrow} />
           </p>
           <div className={styles.proofText}>
             <h2 className="h3">more inquiries reported by Tustan Locksmith after my redesign</h2>
