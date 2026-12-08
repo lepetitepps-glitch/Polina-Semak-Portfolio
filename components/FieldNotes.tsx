@@ -29,7 +29,7 @@ export function FieldNotes() {
     <section className={`frame ${styles.section}`}>
       <div className={styles.grid}>
         <p className={`mono muted ${styles.margin}`}>(Field notes)</p>
-        <div className={styles.content}>
+        <div className={styles.content} data-reveal-group="">
           <h2 className="h2">Buildings I stop for</h2>
           <ul className={styles.strip}>
             {notes.map((note) => (

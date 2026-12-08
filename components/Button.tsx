@@ -53,7 +53,7 @@ export function Button({
 
   if (!href) {
     return (
-      <button type={type} className={classes} disabled={disabled} onClick={onClick}>
+      <button data-still="" type={type} className={classes} disabled={disabled} onClick={onClick}>
         {content}
       </button>
     );
@@ -61,11 +61,11 @@ export function Button({
 
   const external = /^(https?:|mailto:)/.test(href);
   return external ? (
-    <a href={href} className={classes} onClick={onClick}>
+    <a data-still="" href={href} className={classes} onClick={onClick}>
       {content}
     </a>
   ) : (
-    <Link href={href} className={classes} onClick={onClick}>
+    <Link data-still="" href={href} className={classes} onClick={onClick}>
       {content}
     </Link>
   );

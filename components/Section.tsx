@@ -33,11 +33,14 @@ export function Section({
       className={`frame ${styles.section} ${styles[tone]} ${styles[spacing]} ${toneClass}`}
     >
       <div className={styles.grid}>
-        <div className={styles.margin}>
+        <div className={styles.margin} data-reveal-group={id === "rfi" ? undefined : ""}>
           <p className="num">{num}</p>
           <p className="mono">({label})</p>
         </div>
-        <div className={styles.content} style={{ "--gap": `${gap}px` } as React.CSSProperties}>
+        <div
+          className={styles.content}
+          data-reveal-group={id === "rfi" ? undefined : ""}
+          style={{ "--gap": `${gap}px` } as React.CSSProperties}>
           {children}
           <TitleBlock sheet={sheet} inverse={tone !== "light"} />
         </div>

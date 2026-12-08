@@ -179,7 +179,7 @@ export default function Home() {
 
       <Section num="07" label="Services" sheet="A-01 · 07/09" gap={64}>
         <h2 className="h2">What I offer</h2>
-        <ol className={styles.offers}>
+        <ol className={styles.offers} data-still="">
           {packages.map((item, index) => (
             <li key={item.name}>
               <span className="num">{String(index + 1).padStart(2, "0")}</span>

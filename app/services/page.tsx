@@ -48,7 +48,7 @@ export default function Services() {
 
       <Section num="02" label="Packages" sheet="A-03 · 02/05" spacing="page" gap={48}>
         <h2 className="h2">New website</h2>
-        <ol className={styles.cards}>
+        <ol className={styles.cards} data-still="">
           {packages.map((item, index) => (
             <li key={item.name} className={styles.card}>
               <span className="num">{String(index + 1).padStart(2, "0")}</span>
@@ -75,7 +75,7 @@ export default function Services() {
             </li>
           ))}
         </ol>
-        <p className="bodyS">
+        <p className="bodyS" data-still="">
           Prices are starting points and scale with the scope of work: for example, from $2,500 for
           one page, $4,000 for three and $4,500 for five. Animation is priced the same way.
         </p>

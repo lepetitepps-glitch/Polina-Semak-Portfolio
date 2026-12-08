@@ -281,3 +281,64 @@ textarea {
 .skipLink:focus {
   top: 8px;
 }
+
+/* ---------- Scroll effects (components/Reveal.tsx) ---------- */
+
+/* How much of a block is solid between the grains: 0 only grains, 1 the whole block. */
+@property --gather {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+
+[data-reveal="wait"]:not(:focus-within) {
+  opacity: 0;
+}
+
+[data-reveal="in"] {
+  mask-image:
+    linear-gradient(rgb(0 0 0 / var(--gather)), rgb(0 0 0 / var(--gather))),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='linear' slope='9' intercept='-4.4'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+  mask-size:
+    auto,
+    180px 180px;
+  mask-clip: no-clip;
+  animation: assemble 510ms cubic-bezier(0.22, 0.61, 0.36, 1) var(--reveal-delay, 0ms) both;
+}
+
+@keyframes assemble {
+  from {
+    --gather: 0.4;
+    opacity: 0;
+    translate: 0 8px;
+    filter: blur(3.6px);
+  }
+
+  35% {
+    --gather: 0.47;
+    opacity: 1;
+  }
+
+  to {
+    --gather: 1;
+    opacity: 1;
+    translate: 0 0;
+    filter: blur(0);
+  }
+}
+
+/* Only pictures step back once passed; text keeps its full contrast. */
+[data-focus] {
+  transition: opacity 360ms ease-out;
+}
+
+[data-focus][data-passed]:not(:hover) {
+  opacity: 0.76;
+}
+
+@media print {
+  [data-reveal],
+  [data-focus] {
+    opacity: 1 !important;
+  }
+}

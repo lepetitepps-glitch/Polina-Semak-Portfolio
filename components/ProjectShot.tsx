@@ -66,7 +66,7 @@ export function ProjectShot({
       tabIndex={interactive ? 0 : undefined}
       data-scroll-colour={colour ? "" : undefined}
     >
-      <div className={styles.screen}>
+      <div className={styles.screen} data-focus="">
         <ArtImage desktop={image} mobile={mobile} alt={alt} sizes={sizes} className={styles.image} priority={priority} />
         {colour && (
           <ArtImage
