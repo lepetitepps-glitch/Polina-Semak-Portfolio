@@ -1,0 +1,29 @@
+.title {
+  position: relative;
+}
+
+/* Without the moving sand: the still sand edge (the #sand filter lives in the layout). */
+.letters {
+  display: block;
+  filter: url(#sand);
+}
+
+/* The canvas is larger than the headline, so grains can spill past the letters. */
+.sand {
+  position: absolute;
+  top: -96px;
+  left: -96px;
+  width: calc(100% + 192px);
+  height: calc(100% + 192px);
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.live .letters {
+  color: transparent;
+  filter: none;
+}
+
+.live .sand {
+  visibility: visible;
+}

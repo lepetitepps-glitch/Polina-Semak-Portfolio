@@ -1,5 +1,7 @@
 .hero {
   color: var(--surface);
+  /* The blown sand of the headline never widens the page. */
+  overflow-x: clip;
 }
 
 .hero :focus-visible {
@@ -58,7 +60,6 @@
   line-height: 0.95;
   letter-spacing: var(--ls-display);
   white-space: nowrap;
-  filter: url(#sand);
 }
 
 .lead {

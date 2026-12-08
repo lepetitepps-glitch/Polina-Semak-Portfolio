@@ -1,6 +1,7 @@
 import photo from "@/assets/photos/hero-highline.jpg";
 import { Button } from "./Button";
 import { Photo } from "./Photo";
+import { SandTitle } from "./SandTitle";
 import { TitleBlock } from "./TitleBlock";
 import { VancouverClock } from "./VancouverClock";
 import styles from "./Hero.module.css";
@@ -18,11 +19,11 @@ export function Hero() {
             <VancouverClock className={styles.clock} />
           </div>
 
-          <h1 className={styles.title}>
+          <SandTitle className={styles.title}>
             Great architecture <br className={styles.desktopBreak} />
             deserves a website <br className={styles.desktopBreak} />
             that proves it
-          </h1>
+          </SandTitle>
           <p className={styles.lead}>
             I design websites for architecture studios, so every project is presented with care and
             the right clients get in touch.
