@@ -9,6 +9,8 @@
 
 .dark {
   color: var(--surface);
+  /* Its blue lines run to the edges of the screen. */
+  overflow-x: clip;
 }
 
 .blue {

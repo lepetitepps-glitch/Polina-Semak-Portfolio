@@ -23,9 +23,48 @@
   grid-column: span 5;
 }
 
-.dark,
+/*
+ * On the dark sheet the dividers are the blueprint itself: blue lines across the
+ * whole screen between the rows, and two upright ones between the columns.
+ */
+.dark {
+  --line: rgb(29 59 255 / 0.65);
+  position: relative;
+  border-bottom: 0;
+}
+
 .dark .row {
-  border-color: var(--hairline-dark);
+  position: relative;
+  border-top: 0;
+}
+
+.dark .row::before,
+.dark::after {
+  content: "";
+  position: absolute;
+  left: -100vw;
+  right: -100vw;
+  height: 1px;
+  background: var(--line);
+}
+
+.dark .row::before {
+  top: 0;
+}
+
+.dark::after {
+  bottom: 0;
+}
+
+/* Halfway across the gaps before the title and before the text. */
+.dark::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(10% - 0.4 * var(--column-gap));
+  right: 50%;
+  border-inline: 1px solid var(--line);
 }
 
 .dark .number {
@@ -33,6 +72,10 @@
 }
 
 @media (max-width: 899px) {
+  .dark::before {
+    display: none;
+  }
+
   .row {
     display: flex;
     flex-direction: column;
