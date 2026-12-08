@@ -1,12 +1,7 @@
 import type { StaticImageData } from "next/image";
 import { ArtImage } from "./ArtImage";
+import { Markers, type Marker } from "./Markers";
 import styles from "./ProjectShot.module.css";
-
-type Marker = {
-  /** Position of the marker's top left corner, in % of the screenshot. */
-  desktop: [number, number];
-  mobile?: [number, number];
-};
 
 type Props = {
   image: StaticImageData;
@@ -79,27 +74,10 @@ export function ProjectShot({
         )}
       </div>
 
-      {markers?.map((marker, index) => (
-        <span
-          key={index}
-          aria-hidden="true"
-          className={`num ${styles.marker} ${marker.mobile ? "" : styles.desktopOnly}`}
-          style={
-            {
-              "--i": index,
-              "--x": `${marker.desktop[0]}%`,
-              "--y": `${marker.desktop[1]}%`,
-              "--mx": marker.mobile ? `${marker.mobile[0]}%` : undefined,
-              "--my": marker.mobile ? `${marker.mobile[1]}%` : undefined,
-            } as React.CSSProperties
-          }
-        >
-          {index + 1}
-        </span>
-      ))}
+      {markers && <Markers markers={markers} />}
 
       {hint && (
-        <span className={`mono ${styles.hint}`} aria-hidden="true">
+        <span className={`mono ${styles.hint}`} aria-hidden="true" data-hint="">
           ({hint})
         </span>
       )}

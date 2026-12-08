@@ -58,7 +58,9 @@ export function RfiForm({
           I&apos;ll reply by tomorrow.
         </p>
         <p className="bodyM">Your brief is on my desk. Talk soon.</p>
-        <p className={`hand ${styles.signature}`}>Polina</p>
+        <p className={`hand ${styles.signature}`} data-write="load">
+          Polina
+        </p>
         <Link href="/work/clearpath" className={`textLink ${styles.sentLink}`}>
           While you wait, see the ClearPath case study <Arrow />
         </Link>

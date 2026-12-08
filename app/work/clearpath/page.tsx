@@ -7,6 +7,7 @@ import { ProjectShot } from "@/components/ProjectShot";
 import { Rows } from "@/components/Rows";
 import { Section } from "@/components/Section";
 import { TitleBlock } from "@/components/TitleBlock";
+import { clearpathDecisions } from "@/lib/site";
 import styles from "./case.module.css";
 
 import colour from "@/assets/images/clearpath-home-colour.png";
@@ -208,10 +209,10 @@ export default function ClearPathCase() {
               sizes="(min-width: 900px) 1196px, 100vw"
               ratio={1196 / 672}
               markers={[
-                { desktop: [19.9, 80.5] },
-                { desktop: [7.9, 44] },
-                { desktop: [29.3, 11.8] },
-                { desktop: [95.3, 91.7] },
+                { desktop: [19.9, 80.5], note: clearpathDecisions[0] },
+                { desktop: [7.9, 44], note: clearpathDecisions[1] },
+                { desktop: [29.3, 11.8], note: clearpathDecisions[2] },
+                { desktop: [95.3, 91.7], note: clearpathDecisions[3] },
               ]}
               markersOnHover
               hint="Hover: my decisions 1–4"
@@ -224,7 +225,7 @@ export default function ClearPathCase() {
             above the fold.
             <span className={styles.wideOnly}>
               {" "}
-              Markers 1–4 are my decisions, listed on the <Link href="/">Home page</Link>.
+              Markers 1–4 are my decisions: point at one to read it.
             </span>
           </Caption>
         </figure>

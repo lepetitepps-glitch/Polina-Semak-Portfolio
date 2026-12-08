@@ -120,6 +120,14 @@
   gap: 14px;
 }
 
+.decisions li .marker {
+  transition: scale 250ms ease-out;
+}
+
+.decisions li:hover .marker {
+  scale: 1.15;
+}
+
 .marker {
   flex: none;
   display: grid;

@@ -43,7 +43,9 @@ export default function About() {
             <p className={styles.body}>
               I also design web apps, for example a key-programming tool for locksmiths.
             </p>
-            <p className="hand">Polina</p>
+            <p className="hand" data-draw="">
+              Polina
+            </p>
             <VancouverClock className={styles.clock} />
             <p className={`mono muted ${styles.agency}`}>
               (I take projects under my own name and collaborate with Semak Agency)

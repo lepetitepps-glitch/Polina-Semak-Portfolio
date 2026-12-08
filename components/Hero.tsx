@@ -32,7 +32,7 @@ export function Hero() {
             Let&apos;s talk about your website
           </Button>
 
-          <p className={`hand ${styles.note}`} aria-hidden="true">
+          <p className={`hand ${styles.note}`} aria-hidden="true" data-write="load">
             hi, it&apos;s me <span>→</span>
           </p>
           <Photo

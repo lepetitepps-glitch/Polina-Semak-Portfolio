@@ -50,3 +50,11 @@ export const packages = [
     time: "From 7 weeks",
   },
 ] as const;
+
+/** The four numbered decisions on the ClearPath first screen. */
+export const clearpathDecisions = [
+  "CTA above the fold: “see feasibility today”",
+  "One promise in the headline: from idea to approved permit",
+  "Navigation by the visitor's question: feasibility, services, projects",
+  "A contact button after every key block, down the whole page",
+];

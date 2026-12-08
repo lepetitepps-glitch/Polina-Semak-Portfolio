@@ -10,7 +10,7 @@ import { ProjectShot } from "@/components/ProjectShot";
 import { RfiSection } from "@/components/RfiSection";
 import { Rows } from "@/components/Rows";
 import { Section } from "@/components/Section";
-import { aboutText, packages } from "@/lib/site";
+import { aboutText, clearpathDecisions, packages } from "@/lib/site";
 import styles from "./home.module.css";
 
 import clearpath from "@/assets/images/clearpath-home.png";
@@ -23,11 +23,12 @@ import dimensionSide from "@/assets/images/dimension-first-screen.svg";
 import corelogixMobile from "@/assets/images/corelogix-mobile.png";
 import gallery from "@/assets/photos/gallery.jpg";
 
-const decisions = [
-  "CTA above the fold: “see feasibility today”",
-  "One promise in the headline: from idea to approved permit",
-  "Navigation by the visitor's question: feasibility, services, projects",
-  "A contact button after every key block, down the whole page",
+/** Where each decision sits on the screenshot: top left corner of its marker, in %. */
+const clearpathMarkers: { desktop: [number, number]; mobile: [number, number] }[] = [
+  { desktop: [19.9, 80.5], mobile: [85.5, 85] },
+  { desktop: [7.9, 44], mobile: [80, 55.5] },
+  { desktop: [29.3, 11.8], mobile: [73, 6.5] },
+  { desktop: [95.3, 91.7], mobile: [89, 93] },
 ];
 
 const problems = [
@@ -83,12 +84,10 @@ export default function Home() {
           ratio={1196 / 672}
           mobileRatio={804 / 1381}
           markersOnHover
-          markers={[
-            { desktop: [19.9, 80.5], mobile: [85.5, 85] },
-            { desktop: [7.9, 44], mobile: [80, 55.5] },
-            { desktop: [29.3, 11.8], mobile: [73, 6.5] },
-            { desktop: [95.3, 91.7], mobile: [89, 93] },
-          ]}
+          markers={clearpathMarkers.map((marker, index) => ({
+            ...marker,
+            note: clearpathDecisions[index],
+          }))}
           hint="Hover: my decisions 1–4"
           dimensionTop={{ image: dimensionTop, label: "1920" }}
           dimensionSide={{ image: dimensionSide, label: "FIRST SCREEN" }}
@@ -102,11 +101,12 @@ export default function Home() {
               or a call.
             </p>
           </div>
+          {/* Pointing at a decision shows its marker on the screenshot (globals.css). */}
           <div className={styles.decisions}>
             <h3 className="mono muted">(My decisions)</h3>
             <ol>
-              {decisions.map((decision, index) => (
-                <li key={decision}>
+              {clearpathDecisions.map((decision, index) => (
+                <li key={decision} data-decision={index + 1}>
                   <span className={`num ${styles.marker}`} aria-hidden="true">
                     {index + 1}
                   </span>
@@ -208,7 +208,9 @@ export default function Home() {
           <div className={styles.aboutText}>
             <h2 className="h2">A bit about me</h2>
             <p className="bodyL">{aboutText}</p>
-            <p className="hand">Polina</p>
+            <p className="hand" data-draw="">
+              Polina
+            </p>
             <p className={`mono muted ${styles.agency}`}>
               (I take projects under my own name and collaborate with Semak Agency)
             </p>

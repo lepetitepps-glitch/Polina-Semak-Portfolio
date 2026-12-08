@@ -37,7 +37,78 @@
   color: var(--white);
   transition:
     opacity 250ms ease-out,
-    scale 250ms ease-out;
+    scale 250ms ease-out,
+    box-shadow 200ms ease-out;
+}
+
+.pin {
+  display: contents;
+}
+
+button.marker {
+  z-index: 2;
+  padding: 0;
+  cursor: pointer;
+}
+
+/* A larger target for a finger than the circle itself. */
+button.marker::after {
+  content: "";
+  position: absolute;
+  inset: -9px;
+  border-radius: 50%;
+}
+
+button.marker[data-open] {
+  scale: 1.2;
+  box-shadow: 0 0 0 7px rgb(29 59 255 / 0.28);
+}
+
+/* The decision, next to its circle. */
+.note {
+  position: absolute;
+  z-index: 3;
+  width: max-content;
+  max-width: min(300px, 80%);
+  padding: 12px 16px;
+  border: 1px solid var(--blue);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.4;
+  box-shadow: 0 14px 32px rgb(17 17 16 / 0.2);
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 180ms ease-out,
+    visibility 180ms;
+}
+
+.note[data-open] {
+  opacity: 1;
+  visibility: visible;
+}
+
+.note[data-x="start"] {
+  left: var(--x);
+}
+
+.note[data-x="middle"] {
+  left: calc(var(--x) + 15px);
+  translate: -50% 0;
+}
+
+.note[data-x="end"] {
+  right: calc(100% - var(--x) - 30px);
+}
+
+.note[data-y="below"] {
+  top: calc(var(--y) + 42px);
+}
+
+.note[data-y="above"] {
+  bottom: calc(100% - var(--y) + 12px);
 }
 
 .hint {
@@ -141,11 +212,17 @@
   }
 
   .onHover:hover .marker,
-  .onHover:focus-visible .marker {
+  .onHover:focus-within .marker {
     opacity: 1;
     scale: 1;
     /* Decisions appear one after another: 1, 2, 3, 4. */
     transition-delay: calc(var(--i) * 160ms);
+  }
+
+  .onHover:hover button.marker[data-open],
+  .onHover:focus-within button.marker[data-open] {
+    scale: 1.2;
+    transition-delay: 0ms;
   }
 
   .shot:hover .hint,
@@ -195,6 +272,27 @@
     height: 22px;
   }
 
+  /* A narrow screenshot has no room beside a circle: the note spans its width. */
+  .note[data-x] {
+    left: 8px;
+    right: 8px;
+    width: auto;
+    max-width: none;
+    translate: none;
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+
+  .note[data-phone-y="below"] {
+    top: calc(var(--my) + 34px);
+    bottom: auto;
+  }
+
+  .note[data-phone-y="above"] {
+    top: auto;
+    bottom: calc(100% - var(--my) + 10px);
+  }
+
   .desktopOnly,
   .hint,
   .top,
@@ -207,5 +305,9 @@
   .marker {
     scale: 1 !important;
     transition: none !important;
+  }
+
+  .note {
+    transition: none;
   }
 }

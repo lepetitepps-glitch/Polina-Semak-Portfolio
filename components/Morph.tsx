@@ -17,7 +17,7 @@ export function Morph() {
       className={styles.visual}
       classes={{ live: styles.live, touch: styles.touch }}
     >
-      <p className={`hand ${styles.note}`} aria-hidden="true">
+      <p className={`hand ${styles.note}`} aria-hidden="true" data-draw="">
         wireframe → site
       </p>
       <div className={styles.morph}>
