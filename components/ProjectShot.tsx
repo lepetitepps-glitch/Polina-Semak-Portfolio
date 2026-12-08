@@ -1,5 +1,6 @@
 import type { StaticImageData } from "next/image";
 import { ArtImage } from "./ArtImage";
+import { Loupe } from "./Loupe";
 import { Markers, type Marker } from "./Markers";
 import styles from "./ProjectShot.module.css";
 
@@ -72,6 +73,7 @@ export function ProjectShot({
             className={styles.colour}
           />
         )}
+        <Loupe />
       </div>
 
       {markers && <Markers markers={markers} />}
